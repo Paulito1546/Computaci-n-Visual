@@ -235,20 +235,20 @@ scale(s);
 
 ### Python :
 
-![deteccion](resultados/escalado_python.gif )
+![deteccion](./2025-09-07_taller1_transformaciones/resultados/escalado_python.gif )
 
 ![deteccion](./2025-09-07_taller1_transformaciones/resultados/rotacion_python.gif )
 
 ### Unity 
 
-![deteccion](./2025-09-07_taller1_transformaciones/resultados/escalado_rotacion_translacion_aleatoria_unity.gif )
+![deteccion](resultados/escalado_rotacion_translacion_aleatoria_unity.gif )
 
 ### Three.js con React Three Fiber
 
-![deteccion](./2025-09-07_taller1_transformaciones/resultados/navegar_escena_esfera.gif )
+![deteccion](resultados/navegar_escena_esfera.gif )
 
 ### Processing
-![cubo_animado_transformaciones_3d](./resultados/rotacion_escalado_translacion_ciclicamente_processing.gif)
+![cubo_animado_transformaciones_3d](resultados/rotacion_escalado_translacion_ciclicamente_processing.gif)
 
 ---
 
