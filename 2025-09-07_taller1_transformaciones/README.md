@@ -246,7 +246,7 @@ scale(s);
 
 ### Three.js con React Three Fiber
 
-![deteccion](resultados/navegar_escena_esfera.gif )
+![deteccion](resultados/navegar_escena_esfera_threejs.gif )
 
 ### Processing
 ![deteccion](resultados/rotacion_escalado_translacion_ciclicamente_processing.gif)
