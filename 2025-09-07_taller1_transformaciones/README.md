@@ -8,6 +8,7 @@
 ## Objetivo del Taller
 
 Explorar los conceptos fundamentales de transformaciones geométricas (traslación, rotación y escala) en distintos entornos de programación visual. Cada estudiante debe crear un "Hola Mundo Visual" donde se muestre un objeto o escena básica y se le apliquen transformaciones estáticas y animadas en función del tiempo.
+
 ---
 
 ## Conceptos Aprendidos
@@ -235,9 +236,9 @@ scale(s);
 
 ### Python :
 
-![deteccion](./2025-09-07_taller1_transformaciones/resultados/escalado_python.gif )
+![deteccion](resultados/escalado_python.gif )
 
-![deteccion](./2025-09-07_taller1_transformaciones/resultados/rotacion_python.gif )
+![deteccion](resultados/rotacion_python.gif )
 
 ### Unity 
 
@@ -248,7 +249,7 @@ scale(s);
 ![deteccion](resultados/navegar_escena_esfera.gif )
 
 ### Processing
-![cubo_animado_transformaciones_3d](resultados/rotacion_escalado_translacion_ciclicamente_processing.gif)
+![deteccion](resultados/rotacion_escalado_translacion_ciclicamente_processing.gif)
 
 ---
 
