@@ -235,7 +235,7 @@ scale(s);
 
 ### Python :
 
-![deteccion](./2025-09-07_taller1_transformaciones/resultados/escalado_python.gif )
+![deteccion](resultados/escalado_python.gif )
 
 ![deteccion](./2025-09-07_taller1_transformaciones/resultados/rotacion_python.gif )
 
