@@ -93,4 +93,136 @@ Aquí se presentan algunas capturas que muestran el vestido bajo diferentes conf
 
 Estas imágenes ilustran la importancia de la iluminación y cómo afecta la apariencia de los materiales PBR utilizados.*
 
+## Shaders con texturas procedurales
+
+Este trabajo consistió en crear texturas procedurales simples (ajedrez y franjas) mediante JavaScript utilizando canvas HTML, y aplicarlas a objetos 3D en el editor Three.js usando un material PBR (Physically Based Rendering). El objetivo fue entender los fundamentos de la generación dinámica de texturas y su integración en una escena 3D.
+
+### Creación de Texturas Procedurales
+
+Las texturas se generaron a partir de un **canvas HTML**, sobre el cual se dibujó el patrón pixel a pixel mediante un script en JavaScript. Se desarrollaron dos funciones principales:
+
+#### 1. Textura de Ajedrez (Checkerboard)
+
+```javascript
+function createCheckerboardTexture(size = 512, checkerSize = 64) {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext('2d');
+    const numCheckers = size / checkerSize;
+    for (let i = 0; i < numCheckers; i++) {
+        for (let j = 0; j < numCheckers; j++) {
+            context.fillStyle = ((i + j) % 2 === 0) ? '#FFFFFF' : '#000000';
+            context.fillRect(i * checkerSize, j * checkerSize, checkerSize, checkerSize);
+        }
+    }
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.needsUpdate = true;
+    return texture;
+}
+```
+
+Esta función genera un patrón de ajedrez alternando cuadros blancos y negros.
+
+#### 2. Textura de Franjas (Stripes) Verticales en Blanco y Rojo
+
+
+```javascript
+function createStripesTexture(size = 512, stripeWidth = 32, direction = 'vertical') {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext('2d');
+    const numStripes = size / stripeWidth;
+    for (let i = 0; i < numStripes; i++) {
+        context.fillStyle = (i % 2 === 0) ? '#000000' : '#FF0000';
+        if (direction === 'vertical') {
+            context.fillRect(i * stripeWidth, 0, stripeWidth, size);
+        } else {
+            context.fillRect(0, i * stripeWidth, size, stripeWidth);
+        }
+    }
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.wrapS = THREE.RepeatWrapping;
+    texture.wrapT = THREE.RepeatWrapping;
+    texture.needsUpdate = true;
+    return texture;
+}
+```
+
+Esta función dibuja franjas alternas verticales en blanco y rojo.
+
+
+### Aplicación sobre Objetos en la Escena
+
+Para aplicar estas texturas, se usó una función que busca un objeto mesh por su **nombre exacto** en la escena y le asigna la textura mediante su material PBR:
+
+```javascript
+function applyTextureToNamedMesh(texture, meshName) {
+    let found = false;
+    editor.scene.traverse(function(object) {
+        if (object.isMesh && object.name === meshName) {
+            texture.repeat.set(10, 1);
+            texture.needsUpdate = true;
+            object.material.map = texture;
+            object.material.needsUpdate = true;
+            found = true;
+        }
+    });
+    if (!found) {
+        console.warn('Mesh "' + meshName + '" non trouvé.');
+    } else {
+        editor.signals.materialChanged.dispatch(null);
+        console.log('Texture appliquée avec répétition sur:', meshName);
+    }
+}
+```
+
+---
+
+## Parámetros Modificables y Su Efecto
+
+- `size` (int): Tamaño en píxeles del canvas. Influye en la resolución de la textura. (Ejemplo: 512)
+- `checkerSize` (int): Tamaño en píxeles de cada cuadro del patrón ajedrez.
+- `stripeWidth` (int): Ancho en píxeles de cada franja vertical u horizontal en la textura de franjas.
+- `direction` (string): `'horizontal'` o `'vertical'` para las franjas.
+- `texture.repeat.set(x, y)`: Controla cuántas veces se repite la textura sobre el objeto en dirección horizontal (x) y vertical (y).
+
+---
+
+## Parámetros Utilizados
+
+Para el ajedrez:
+
+```javascript
+const checkerTexture = createCheckerboardTexture(512, 64);
+applyTextureToNamedMesh(checkerTexture, 'lambert2');
+```
+
+Para las franjas verticales blancas y negras anchas:
+```javascript
+const stripesTexture = createStripesTexture(512, 256, 'vertical');
+applyTextureToNamedMesh(stripesTexture, 'Plane');
+```
+
+En ambos casos la textura se repite 10 veces en horizontal con `texture.repeat.set(10,1)`.
+
+---
+
+### Resultados Visuales
+
+#### Objeto con Textura de Ajedrez
+
+![Espada y Ajedrez](renders/Image4_CheckerSword.png)  
+
+---
+
+#### Objeto con Textura de Franjas Verticales Blanco y Rojo
+
+![Túnel y bandas](renders/Image4_TunelBande.png)  
+
+---
+
 
