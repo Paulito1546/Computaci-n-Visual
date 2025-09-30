@@ -8,6 +8,46 @@ En mi escena presento al personaje Hornet frente a un nuevo elemento central: un
 
 ![Escena](renders/Image1.png)
 
+
+## Estructura del Proyecto
+
+```text
+2025-09-30_taller_visual_3d/
+├── entorno/               # threejs/
+├── datos/                 # modelos .glb / referencias
+├── resultados/            # renders, presets, GIFs
+├── README.md
+```
+
+## Conceptos Aprendidos
+
+En este taller se profundizó en el conocimiento y aplicación de:
+
+- Transformaciones geométricas: manejo avanzado de escala, rotación y traslación en escenas 3D.
+
+- Shaders y efectos visuales: creación e integración de texturas procedurales generadas en tiempo real mediante Canvas en Three.js.
+
+- Materiales PBR: configuración y ajuste de parámetros como rugosidad, metalicidad y mapas normales para lograr gran realismo visual.
+
+- Control de cámaras: implementación de conmutación entre cámaras perspectiva y ortográfica para mejorar la presentación y análisis visual.
+
+- Presets de iluminación: diseño y aplicación de diferentes esquemas lumínicos para enriquecer la atmósfera y el impacto visual.
+
+- Dirección de arte: gestión coherente de la atmósfera y estética basadas en referencias temáticas (universo Silksong).
+
+## Herramientas y Entornos
+
+- Three.js / Editor de Three.js (materiales PBR, CanvasTexture, scene traversal)
+
+- JavaScript en el editor (scripts adjuntos a la escena)
+
+- Generación de texturas procedurales con HTML Canvas
+
+- Gestión de cámaras perspectiva y ortográfica
+
+- Captura de resultados (renders PNG y GIF)
+
+
 ## Modelos GLB usados
 
 | Nombre del modelo | Fuente | Modificaciones aplicadas |
@@ -41,6 +81,7 @@ En mi escena presento al personaje Hornet frente a un nuevo elemento central: un
 - **Ambient light:** luz suave blanca (RGB 200, 200, 200) para aportar luz ambiental discreta y mantener el realismo.
 ---
 
+#### Foto Día
 ![Preset Día](renders/Image2_preset_day.png)
 
 ### Preset Atardecer
@@ -53,6 +94,8 @@ En mi escena presento al personaje Hornet frente a un nuevo elemento central: un
 
 - **Ambient light:** luz suave blanca (RGB 200, 200, 200) para aportar luz ambiental discreta y mantener el realismo.
 ---
+
+#### Foto Atardecer
 ![Preset Atardecer](renders/Image2_preset_night.png)
 
 Estas configuraciones buscan crear una atmósfera coherente con el universo oscuro de Silksong, jugando con fuertes contrastes y colores adecuados para distintas horas del día, destacando texturas y detalles del modelo.
@@ -309,3 +352,7 @@ La vista desde la cámara en perspectiva ofrece una sensación de realismo, inme
 ## Animaciones
 
 ![Gif](renders/Final_animation_3.gif) 
+
+## Conclusión
+
+Le taller permitió consolidar el proceso de trabajo en el editor de Three.js, abarcando desde la importación de modelos GLB hasta la asignación de materiales PBR y la incorporación de texturas procedurales generadas en tiempo real. La interacción entre los parámetros de rugosidad, metalicidad y mapas normales evidenció cómo pequeños ajustes pueden modificar sustancialmente la percepción visual bajo distintos esquemas de iluminación.
