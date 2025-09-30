@@ -225,4 +225,87 @@ En ambos casos la textura se repite 10 veces en horizontal con `texture.repeat.s
 
 ---
 
+## Modelos de Colores 
 
+Mi paleta de colores está compuesta por un rojo intenso (#ff0000), blanco y negro, tres colores fundamentales que ofrecen un fuerte contraste visual. El rojo aporta un tono muy marcado, mientras que el blanco y el negro representan los extremos de la luminosidad.
+
+El espacio cromático **CIELAB** es un modelo de color que representa la percepción humana de los colores de forma más precisa que el RGB. Se basa en tres componentes:  
+- **L*** (luminosidad) que varía de 0 (negro absoluto) a 100 (blanco absoluto),  
+- **a***, eje verde-rojo (valores negativos hacia el verde y positivos hacia el rojo),  
+- **b***, eje azul-amarillo (valores negativos hacia el azul y positivos hacia el amarillo).
+
+Este espacio está diseñado para que la distancia entre dos colores corresponda a la diferencia visual percibida por el ojo humano.
+
+El uso del contraste perceptual en el espacio CIELAB para mi paleta permite garantizar que los materiales en rojo, blanco y negro estén bien separados visualmente. El negro y el blanco se distinguen por su extrema luminosidad, y el rojo destaca por su tono. Así, la diferencia entre estos colores, medida por la distancia en el espacio CIELAB, es lo suficientemente grande para asegurar una buena visibilidad y una clara diferenciación de los materiales en la escena.
+
+## Cámaras
+
+### Configuración de las cámaras en perspectiva y ortográfica
+
+En la escena Three.js, primero creé dos cámaras distintas: una cámara en perspectiva y una cámara ortográfica. La cámara en perspectiva simula la visión humana, con un efecto de profundidad y perspectiva natural, lo que es ideal para una representación realista e inmersiva de mi mundo 3D. La cámara ortográfica, por otro lado, muestra los objetos sin perspectiva, es decir, sin disminución del tamaño con la distancia, lo cual es especialmente útil para vistas técnicas, planos 2D o depuraciones precisas donde las proporciones deben ser exactas.
+
+### Implementación de un mecanismo para alternar entre las cámaras
+
+Luego, implementé un script JavaScript adjunto a un objeto de la escena que gestiona este cambio. Este script detecta la presencia de las dos cámaras mediante sus nombres en la escena (PerspectiveCamera y OrthographicCamera). Inicializa la cámara en perspectiva como cámara activa por defecto. Gracias a un oyente de eventos de teclado, permite al usuario alternar entre ambas cámaras presionando la tecla "C". Para evitar problemas relacionados con activaciones múltiples del evento de teclado, el script ignora las repeticiones automáticas y no considera las teclas combinadas con Ctrl, Alt o Shift. El cambio se realiza actualizando la cámara activa en la escena mediante scene.userData.activeCamera.
+
+```javascript
+var cameraPerspective = scene.getObjectByName("PerspectiveCamera");
+var cameraOrthographic = scene.getObjectByName("OrthographicCamera");
+var currentCamera = cameraPerspective;
+
+function init() {
+    if (window.cameraSwitcherInitialized) return;
+    window.cameraSwitcherInitialized = true;
+
+    console.log("Script de caméra initialisé");
+
+    if (cameraPerspective && cameraOrthographic) {
+        console.log("Caméras trouvées");
+        scene.userData.activeCamera = currentCamera;
+    } else {
+        console.log("Erreur : caméras non trouvées");
+    }
+
+    window.addEventListener('keydown', keydown);
+}
+
+function switchCamera() {
+    if (currentCamera === cameraPerspective) {
+        currentCamera = cameraOrthographic;
+        console.log("Caméra orthographique activée");
+    } else {
+        currentCamera = cameraPerspective;
+        console.log("Caméra perspective activée");
+    }
+    scene.userData.activeCamera = currentCamera;
+}
+
+function keydown(event) {
+    if(event.repeat) return;
+    if(event.altKey || event.ctrlKey || event.shiftKey) return;
+
+    console.log("Touche pressée: " + event.key);
+
+    if (event.key.toLowerCase() === 'c') {
+        switchCamera();
+    }
+}
+
+init();
+```
+
+
+### Aportes de cada vista al mundo 3D
+
+La vista desde la cámara en perspectiva ofrece una sensación de realismo, inmersiva y natural, ideal para visualizar un entorno natural o arquitectónico como lo percibiría un observador humano. En cambio, la vista ortográfica ofrece una lectura más neutra y precisa de las formas, sin distorsiones de perspectiva, lo que facilita el diseño técnico, los alineamientos precisos y la visualización de los detalles sin deformaciones. Así, alternar entre estas dos vistas enriquece la comprensión y exploración del mundo 3D, combinando estética y precisión.
+
+#### Cámara perspectiva
+![Cámara perspectiva](renders/Image5_PerspectiveCamera.png) 
+
+#### Cámara ortográfica
+![Cámara ortográfica](renders/Image5_Orthagrafic_View_1.png) 
+![Cámara ortográfica 2](renders/Image5_Orthagrafic_View_2.png) 
+
+## Animaciones
+
+![Gif](renders/Final_animation_3.gif) 

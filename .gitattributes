@@ -1,2 +1,5 @@
 *.glb filter=lfs diff=lfs merge=lfs -text
 *.json filter=lfs diff=lfs merge=lfs -text
+*.gif filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text
+<autres[[:space:]]extensions[[:space:]]si[[:space:]]besoin> filter=lfs diff=lfs merge=lfs -text
