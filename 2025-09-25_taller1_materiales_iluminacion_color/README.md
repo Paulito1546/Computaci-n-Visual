@@ -107,17 +107,26 @@ El vestido utiliza un material PBR con los siguientes parámetros:
 - **Rugosidad (roughness):** 1
   Este valor permite simular una superficie textil ligeramente mate, con reflejos suaves que corresponden a una tela no brillante.
 
+#### Vestido sin rugosidad]
+
 ![Vestido sin rugosidad](renders/Image3_Dress_without_rugosity.png)  
+
+#### Vestido con rugosidad
 ![Vestido con rugosidad](renders/Image3_Dress_with_rugosity.png)  
 
 - **Metallicidad (metalness):** 0.5
  La incorporación de un aspecto metálico en la ropa permite resaltar detalles específicos, como adornos o hilos brillantes, que interactúan de manera diferente con la luz, aportando profundidad y realismo al material. Este toque metálico añade contraste y variaciones en los reflejos, enriqueciendo la apariencia general sin perder la esencia textil del tejido.
+
+#### Vestido sin metallica
 ![Vestido sin metallica](renders/Image3_Dress_without_metallic.png)  
+#### Vestido con metallica
 ![Vestido con metallica](renders/Image3_Dress_with_metallic.png)  
 
 - **Mapa normal (normal map):** se usa para aportar relieve y detalle a la superficie sin aumentar la complejidad geométrica, lo que mejora el realismo en la interacción con la luz.
 
+#### Vestido sin mapa
 ![Vestido sin mapa](renders/Image3_Dress_with_metallic.png)  
+#### Vestido con mapa
 ![Vestido con mapa](renders/Image3_Dress_with_Map.png)  
 
 Estas elecciones ofrecen un balance entre realismo visual y rendimiento, enfocándose en representar fielmente una tela clásica con detalles finos aportados por el normal map.
@@ -126,7 +135,7 @@ Estas elecciones ofrecen un balance entre realismo visual y rendimiento, enfocá
 
 Aquí se presentan algunas capturas que muestran el vestido bajo diferentes configuraciones de luz.
 
-![Vestido iluminado con preset de día](renders/Image3_Dress_all_preset_day)
+![Vestido iluminado con preset de día](renders/Image3_Dress_all_preset_day.png)
 
 *Vestido iluminado con la configuración de día, mostrando los detalles y textura del material.*
 
