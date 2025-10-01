@@ -107,7 +107,7 @@ El vestido utiliza un material PBR con los siguientes parámetros:
 - **Rugosidad (roughness):** 1
   Este valor permite simular una superficie textil ligeramente mate, con reflejos suaves que corresponden a una tela no brillante.
 
-#### Vestido sin rugosidad]
+#### Vestido sin rugosidad
 
 ![Vestido sin rugosidad](renders/Image3_Dress_without_rugosity.png)  
 
@@ -139,7 +139,7 @@ Aquí se presentan algunas capturas que muestran el vestido bajo diferentes conf
 
 *Vestido iluminado con la configuración de día, mostrando los detalles y textura del material.*
 
-![Vestido iluminado con preset de atardecer](renders/Image3_Dress_with_Map.png))
+![Vestido iluminado con preset de atardecer](renders/Image3_Dress_with_Map.png)
 
 *Vestido iluminado con la configuración de atardecer, resaltando tonos cálidos y ambiente suave.*
 
