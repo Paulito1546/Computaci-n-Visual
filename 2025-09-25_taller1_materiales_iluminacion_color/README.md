@@ -360,6 +360,60 @@ La vista desde la cámara en perspectiva ofrece una sensación de realismo, inme
 
 ## Animaciones
 
+### Rotación de la espada
+
+```javascript
+function update( event ) { 
+  this.rotation.y += 0.01; 
+}
+```
+### Movimiento lateral de la luz
+
+```javascript
+let direction = 1;
+
+function update(event) {
+  // Déplacer la lumière sur l'axe Z
+  this.position.z += 0.05 * direction;
+
+  // Inverser la direction entre -10 et 10 (plus profond et moins profond)
+  if (this.position.z > 15) direction = -1;
+  if (this.position.z < -10) direction = 1;
+}
+```
+
+### Movimiento de abajo hacia arriba y luego rotación alrededor del sujeto de la cámara.
+
+
+```javascript
+let phase = 0; // 0 = montée, 1 = rotation
+let angle = 0;
+
+function update(event) {
+  if (phase === 0) {
+    // Phase montée
+    camera.position.y += 0.005;
+    camera.lookAt(0, 0, 0);
+    if (camera.position.y >= 6) {
+      phase = 1;
+      camera.position.y = 6; // Fixer l'altitude
+    }
+  } else if (phase === 1) {
+    // Phase rotation autour de (0,0,0) avec rayon 10
+    angle += 0.005;
+    const radius = 10;
+
+    camera.position.x = Math.cos(angle) * radius;
+    camera.position.z = Math.sin(angle) * radius;
+    camera.position.y = 6; // Maintenir la hauteur constante
+
+    camera.lookAt(0, 0, 0); // Regarder toujours le centre
+  }
+}
+```
+
+### Vídeo final
+
 ![Gif](renders/Final_animation_3.gif) 
 
 ## Conclusión
