@@ -1,5 +1,5 @@
 
-**Actividad de Profundización: Algoritmos Modernos de Visión por Computador**
+# Actividad de Profundización: Algoritmos Modernos de Visión por Computador
 
 **Fuentes Primarias Utilizadas:**
 
