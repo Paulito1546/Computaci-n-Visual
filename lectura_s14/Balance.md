@@ -1,10 +1,5 @@
-# Portada
 
 **Actividad de Profundización: Algoritmos Modernos de Visión por Computador**
-
-**Autor:** Entrega Académica  
-**Fecha:** Noviembre de 2025  
-**Institución:** UNAL (Universidad Nacional de Colombia)
 
 **Fuentes Primarias Utilizadas:**
 
