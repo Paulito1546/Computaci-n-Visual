@@ -68,7 +68,7 @@ function animate() {
 
 Se cargaron texturas externas para dar realismo a los objetos geométricos usando TextureLoader.
 - Madera (Cubo): https://images.pexels.com/photos/129733/pexels-photo-129733.jpeg?auto=compress&cs=tinysrgb&w=600
-- Piedra (Esfera):https://www.sketchuptextureclub.com/public/texture_m/247-old-wall-stone-texture-seamless.jpg
+- Piedra (Esfera): https://www.sketchuptextureclub.com/public/texture_m/247-old-wall-stone-texture-seamless.jpg
 
 ```javascript
 const textureLoader = new THREE.TextureLoader();
