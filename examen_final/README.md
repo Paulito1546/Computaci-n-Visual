@@ -76,7 +76,7 @@ const woodTexture = textureLoader.load('textures/wood.jpg');
 const stoneTexture = textureLoader.load('textures/stone.jpg');
 ```
 
-#### 4. OrbitControls
+#### 4. OrbitControls
 
 Se utilizó la librería `OrbitControls` importada desde los addons de Three.js para permitir al usuario rotar alrededor de la escena y hacer zoom con el mouse.
 
